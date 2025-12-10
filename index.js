@@ -1,20 +1,31 @@
 import express from "express";
+import multer from "multer";
 import { userController } from "./controllers/userController.js";
 import { SignIn } from "./controllers/userController.js";
 import { SignUp } from "./controllers/userController.js";
 import userRouter from "./routes/userRoutes.js";
+import { storage } from "./config/multer.js";
 const app = express();
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+// upload handling
+
+const upload = multer({ storage: storage });
+
+app.use(upload.single("image"));
 
 const PORT = 3000;
 
 app.use((req, res, next) => {
-  console.log("Test middleware!");
+  console.log("Start");
+  res.on("finish", () => {
+    console.log("End");
+  });
   next();
 });
 
 app.get("/", (req, res) => {
-  console.log("Home");
+  console.log("Middle");
   res.send({ name: "Ho Van Hanh 43", score: 9 });
 });
 
@@ -49,10 +60,18 @@ app.put("/users/:id", (req, res) => {
   res.json({ name: "hanh" });
 });
 
-//
-// app.get("*", (req, res) => {
-//   res.send("Sorry. This is an invalid URL!");
-// });
+app.get("/home", (req, res) => {
+  const name = "Ho Van Hanh";
+  res.render("index", { name });
+});
+// File
+
+// Day 1 - Handling Form Data
+app.post("/form", (req, res) => {
+  console.log(req.body);
+  console.log(req.file);
+  res.send("Recieved form data!", req.body);
+});
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
