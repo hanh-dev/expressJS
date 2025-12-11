@@ -67,3 +67,11 @@ app.post('/upload', upload.single('avatar'), (req, res) => {
 ## Tài liệu tham khảo
 - MDN: Form submission and enctype
 - Express & Multer docs
+
+## React life cycle
+- Bởi vì react là một cái framework được build lên từ những cái component(tích hợp được jsx). Nên khi nói đến react life cycle là nói đến những cái stages mà cái component sẽ đi qua trong cái vòng đời của nó. 
+- 3 stage chính:
++ Mount - initialization(set props, initial state) -> render -> componentDidmount(); -> Quá trình để insert component vào DOM.
+
++ Update - Khi có một change nào đó như là state, props thì nó sẽ update lại
++ Unmount - componentWillUnmount(); Khi mà component không được trùy cập nữa thì nó sẽ bị unmount
